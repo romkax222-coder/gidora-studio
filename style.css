@@ -101,3 +101,66 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
   .web-steps{grid-template-columns:1fr;padding-left:0}
   .order-form,.order-result{padding:16px}
 }
+
+/* GIDORA studio — paper, ink and printed colour */
+.home-page{
+  color-scheme:light;--bg:#f4f1e9;--panel:#fffdf7;--muted:#50534f;
+  --line:#d2cfc4;--accent:#83452f;background:var(--bg);color:#242824
+}
+.home-page a:hover{color:#83452f}
+.home-page .site-header,.home-page footer{background:#f4f1e9;border-color:#d2cfc4}
+.home-page .brand{color:#242824;letter-spacing:.035em}
+.home-page .brand img{border-radius:8px}
+.home-page .btn{background:#293d35;color:#fff;border-radius:5px}
+.home-page .btn:hover{background:#3d5348;color:#fff}
+.home-page .outline{border:1px solid #a9a99d;border-radius:5px;color:#303932}
+.home-page .studio-hero{
+  background:linear-gradient(110deg,#f4f1e9 0%,#f4f1e9 57%,#e9dfce 100%);
+  border-color:#d2cfc4
+}
+.home-page .studio-hero .hero-grid{min-height:510px}
+.home-page .studio-hero h1{color:#242824;font-weight:720;letter-spacing:-.055em}
+.home-page .studio-hero h1 span{color:#83452f}
+.home-page .hero-kicker,.home-page .eyebrow{color:#75442f}
+.home-page .hero-kicker span{background:#a45c3d;box-shadow:none;border-radius:2px}
+.home-page .hero-tags span{color:#50534f;border-color:#c5c2b6;border-radius:4px}
+.home-page .hero-visual{
+  aspect-ratio:1.04;max-width:400px;border:1px solid #b5a893;border-radius:4px;
+  background:repeating-linear-gradient(0deg,transparent 0 23px,#76674c15 23px 24px),
+  repeating-linear-gradient(90deg,transparent 0 23px,#76674c15 23px 24px),#ddcbb1;
+  box-shadow:8px 8px 0 #c4b498
+}
+.home-page .visual-grid,.home-page .visual-orbit{display:none}
+.home-page .visual-core{width:53%;padding:0;border-radius:3px;background:none;box-shadow:0 10px 24px #59482b32;transform:rotate(-7deg)}
+.home-page .visual-core img{border-radius:3px}
+.home-page .visual-caption{bottom:8%;color:#493b2b;font-size:12px;letter-spacing:2px}
+.home-page .visual-caption small{font-size:8px}
+.home-page .studio-services{
+  background:#e2e8de;box-shadow:0 0 0 100vmax #e2e8de;clip-path:inset(0 -100vmax)
+}
+.home-page .studio-services article,.home-page .price-grid article,.home-page .faq details{
+  background:#fffdf7;border:1px solid #c9cbbf;border-radius:7px;box-shadow:none
+}
+.home-page .studio-services article>b{color:#62695f}
+.home-page .studio-services article:hover{border-color:#788473;transform:translateY(-2px)}
+.home-page .service-art{border:0;border-radius:3px;background:#d4c7b5}
+.home-page .studio-services article:nth-child(2) .service-art{background:#c9d4db}
+.home-page .studio-services article:nth-child(3) .service-art{background:#d2cbdc}
+.home-page .studio-services article:nth-child(4) .service-art{background:#dfc7ba}
+.home-page #portfolio{background:#eadbc9;border-color:#d3c3ae}
+.home-page #portfolio article{background:#f7eee2;border:1px solid #d5c6b3;border-radius:7px}
+.home-page #portfolio .case-img{border-radius:4px}
+.home-page #prices{background:#f4f1e9}
+.home-page .band:not(#portfolio){background:#dce4e5;border-color:#c6d0d0}
+.home-page .price-grid li{border-color:#dedbd1}
+.home-page .price-grid b,.home-page strong{color:#75442f}
+.home-page .mobile-menu nav{background:#fffdf7;border-color:#c9cbbf;box-shadow:0 8px 20px #24282424}
+.home-page .mobile-menu summary{border-color:#c9cbbf}
+.home-page .mobile-order-bar{background:#f4f1e9;border-color:#d2cfc4}
+.home-page .contact h2{color:#293d35}
+@media(max-width:720px){
+  .home-page .studio-hero .hero-grid{min-height:0}
+  .home-page .hero-visual{max-width:165px;box-shadow:4px 4px 0 #c4b498}
+  .home-page .visual-caption{font-size:8px;bottom:5%}
+  .home-page .visual-caption small{font-size:5px}
+}

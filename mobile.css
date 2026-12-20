@@ -1,0 +1,75 @@
+/* Touch layouts for GIDORA */
+@media(max-width:849px){
+ .top .nav-menu{display:block;order:3}
+ .top .nav-menu summary{min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+ .top .nav-menu nav{position:absolute;top:calc(100% + 6px);right:0;left:auto;min-width:180px;display:none;background:#1a192d;z-index:10}
+ .top .nav-menu[open] nav{display:grid}
+ .top .nav-menu nav a{min-height:44px;display:flex;align-items:center}
+ .top{z-index:10}
+ .order-v2 .order-workspace{grid-template-columns:1fr;gap:24px}
+ .tools-layout{grid-template-columns:1fr}
+ .case-layout{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ html{scroll-padding-top:12px}
+ .top{padding:12px max(14px,env(safe-area-inset-left));flex-wrap:nowrap;gap:8px}
+ .top>.pill,.order-v2 .order-top .pill,.service-v2 .service-top .pill{display:none}
+ .top .nav-menu{margin-left:auto}
+ .top .wordmark{font-size:17px}
+ .hero,.calc-hero,.service-v2 .service-hero,.order-v2 .order-hero{
+  min-height:min(560px,85svh);padding:94px 18px 65px
+ }
+ .hero h1,.service-v2 .service-hero h1,.order-v2 .order-hero h1{
+  font-size:clamp(34px,10vw,58px);letter-spacing:-.055em;overflow-wrap:break-word
+ }
+ .intro{font-size:16px}
+ .hero-actions{gap:8px}
+ .pill,.btn,.outline{min-height:44px}
+ .section{padding:42px 16px}
+ .section-head{margin-bottom:22px}
+ h2{font-size:clamp(29px,8vw,42px)}
+ .service-list>a{gap:12px;padding:17px 4px}
+ .service-name{font-size:clamp(21px,6vw,30px)}
+ .service-name small{font-size:13px}
+ .price-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .price-grid a{padding:14px 10px;min-width:0}
+ .price-grid strong{font-size:clamp(18px,5.5vw,25px)}
+ .price-grid small,.price-grid span{font-size:11px}
+ .gallery-picture{min-height:0;padding:12px}
+ .gallery-picture img{height:clamp(220px,70vw,360px)}
+ .gallery-copy{padding:16px}
+ .gallery-copy>p:not(.eyebrow){font-size:16px}
+ .gallery-controls{padding:10px;gap:8px}
+ .gallery-buttons button{width:44px;height:44px}
+ .gallery-thumb{width:44px;height:48px}
+ .compare-label{font-size:10px;padding:5px 8px;top:8px}
+ .compare-label.left{left:8px}.compare-label.right{right:8px}
+ .compare-divider span{width:36px;height:36px}
+ .case-content{padding:85px 16px 40px}
+ .case-showcase{gap:18px;margin:20px 0}
+ .case-hotspot{width:36px;height:36px}
+ .case-content section .grid{gap:8px}
+ .case-content section article{padding:8px}
+ .case-content section h3{font-size:15px}
+ .calc-panel,.calc-summary{padding:16px}
+ .calc-layout{gap:12px}
+ .calc-tabs button,.quantity-control button,.detail-tabs button{min-height:44px}
+ .calc-panel input:not([type=checkbox]),.calc-panel select,.calc-panel textarea,
+ .order-v2 .order-form input,.order-v2 .order-form select,.order-v2 .order-form textarea{
+  font-size:16px
+ }
+ .quantity-control button{min-width:44px}
+ .order-v2 .order-workspace{padding:36px 16px}
+ .order-v2 .order-form,.order-v2 .order-result{padding:16px;min-width:0}
+ .full-price-grid li{flex-wrap:wrap;gap:4px 12px}
+ footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+ .price-grid{grid-template-columns:1fr}
+ .hero-foot{left:12px;right:12px}
+ .gallery-thumbs,.gallery-buttons{gap:4px}
+}
+@media(pointer:coarse){
+ .case-hotspot{width:40px;height:40px}
+ .tool-tile{animation-duration:12s}
+}

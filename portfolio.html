@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Все работы — GIDORA STUDIO</title><link rel="stylesheet" href="beta.css">
+<script src="beta-motion.js" defer></script><script src="beta-ambient.js" defer></script><script src="gallery.js" defer></script><link rel="stylesheet" href="page-motion.css"><script src="page-motion.js" defer></script><script src="compare.js" defer></script><link rel="stylesheet" href="mobile.css"><script src="mobile-nav.js" defer></script></head>
+<body><header class="top"><a class="wordmark" href="beta.html"><img src="logo.jpeg" alt="">GIDORA <small>STUDIO</small></a>
+<nav class="desktop-links"><a href="beta.html#services">Услуги</a><a href="beta.html#work">Работы</a><a href="beta.html#prices">Цены</a></nav>
+<a class="pill primary" href="beta.html">На главную ↗</a><details class="nav-menu"><summary>Меню</summary><nav aria-label="Навигация"><a href="beta.html#services">Услуги</a><a href="portfolio.html">Работы</a><a href="prices.html">Прайс</a><a href="calculator.html">Калькулятор</a></nav></details></header>
+<main><section class="hero"><div class="hero-inner"><p class="eyebrow"><span class="dot"></span> GIDORA / ПОРТФОЛИО</p>
+<h1>Все <span>работы.</span></h1><p class="intro">Учебные и демонстрационные проекты студии.</p>
+<div class="hero-actions"><a class="pill primary" href="#projects">Смотреть проекты ↓</a></div></div></section>
+<section class="section work" id="projects"><div class="section-head"><p class="eyebrow">01 / ПРОЕКТЫ</p><h2>Портфолио</h2></div>
+<div class="live-gallery" aria-label="Витрина проектов">
+<div class="gallery-stage"><article class="gallery-slide" data-slide="0">
+ <div class="gallery-picture" style="--picture:url('mug.jpeg')"><img src="mug.jpeg" alt="Карточка товара — Термокружка" ></div>
+ <div class="gallery-copy"><p class="eyebrow">MARKETPLACE / 01</p><h3>Термокружка</h3><p>Два варианта подачи преимуществ товара.</p>
+ <a class="pill primary" href="case-mug.html">Открыть кейс ↗</a></div>
+</article>
+<article class="gallery-slide" data-slide="1">
+ <div class="gallery-picture" style="--picture:url('shirt.jpeg')"><img src="shirt.jpeg" alt="Карточка товара — Мужская рубашка" loading="lazy"></div>
+ <div class="gallery-copy"><p class="eyebrow">MARKETPLACE / 02</p><h3>Мужская рубашка</h3><p>Демонстрационная карточка одежды.</p>
+ <a class="pill primary" href="case-shirt.html">Открыть кейс ↗</a></div>
+</article>
+<article class="gallery-slide" data-slide="2">
+ <div class="gallery-picture" style="--picture:url('kettle.jpeg')"><img src="kettle.jpeg" alt="Карточка товара — Мини-чайник" loading="lazy"></div>
+ <div class="gallery-copy"><p class="eyebrow">MARKETPLACE / 03</p><h3>Мини-чайник</h3><p>Разбор структуры карточки и визуальных акцентов.</p>
+ <a class="pill primary" href="case-kettle.html">Открыть кейс ↗</a></div>
+</article></div>
+<div class="gallery-controls" hidden>
+ <div class="gallery-thumbs"><button type="button" class="gallery-thumb" data-index="0" aria-label="Показать: Термокружка" aria-pressed="false"><img src="mug.jpeg" alt=""></button>
+<button type="button" class="gallery-thumb" data-index="1" aria-label="Показать: Мужская рубашка" aria-pressed="false"><img src="shirt.jpeg" alt=""></button>
+<button type="button" class="gallery-thumb" data-index="2" aria-label="Показать: Мини-чайник" aria-pressed="false"><img src="kettle.jpeg" alt=""></button></div>
+ <div class="gallery-buttons">
+ <span class="gallery-count" aria-hidden="true"></span>
+ <button type="button" class="gallery-prev" aria-label="Предыдущий проект">←</button>
+ <button type="button" class="gallery-next" aria-label="Следующий проект">→</button>
+ <button type="button" class="gallery-play" aria-label="Остановить автоматическое переключение">Ⅱ</button>
+ </div>
+</div>
+<p class="gallery-status" aria-live="polite"></p>
+</div></section><section class="section compare-section" id="compare">
+<div class="section-head"><p class="eyebrow">СРАВНЕНИЕ / MARKETPLACE</p><h2>От референса к карточке</h2>
+<p>Выберите проект и передвиньте ползунок для сравнения.</p></div>
+<div class="comparison">
+ <div class="compare-options" role="group" aria-label="Выбрать проект">
+  <button type="button" data-compare="mug" aria-pressed="true">Термокружка</button>
+  <button type="button" data-compare="shirt" aria-pressed="false">Рубашка</button>
+ </div>
+ <div class="compare-frame" style="--split:45%">
+  <img class="compare-after" src="mug.jpeg" alt="Готовая карточка термокружки">
+  <img class="compare-before" src="reference-mug.jpeg" alt="Референс термокружки">
+  <span class="compare-label left">Референс</span><span class="compare-label right">Карточка</span>
+  <div class="compare-divider" aria-hidden="true"><span>↔</span></div>
+  <input class="compare-range" type="range" min="0" max="100" value="45" aria-label="Доля референса в сравнении">
+ </div>
+ <p class="compare-caption">Термокружка · Референс и оформление</p>
+</div></section>
+</main>
+<footer><span>GIDORA DIGITAL STUDIO</span><a href="beta.html#work">← К портфолио</a></footer></body></html>

@@ -1,14 +1,39 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Заказать бота — GIDORA BOT</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.jpeg" alt="">GIDORA STUDIO</a><nav aria-label="Навигация"><a href="bot.html">GIDORA BOT</a><a href="index.html#prices">Цены</a></nav></div></header>
-<main class="wrap section order-page"><a class="outline" href="bot.html">← К услуге</a><p class="eyebrow case-label">GIDORA BOT / ЗАЯВКА</p><h1>Заказать бота<span>.</span></h1><p class="lead">Заполните форму и отправьте подготовленное сообщение менеджеру в Telegram.</p>
-<form id="order-form" class="order-form"><label>Ваше имя<input name="name" required autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказать бота — GIDORA STUDIO</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="beta.css">
+<script src="beta-motion.js" defer></script><script src="beta-ambient.js" defer></script><link rel="stylesheet" href="page-motion.css"><script src="page-motion.js" defer></script><link rel="stylesheet" href="mobile.css"><script src="mobile-nav.js" defer></script></head>
+<body class="beta-order order-v2">
+<a class="skip" href="#order">Перейти к форме</a>
+<header class="order-top top">
+ <a class="wordmark" href="beta.html"><img src="logo.jpeg" alt="">GIDORA <small>STUDIO</small></a>
+ <nav class="order-nav desktop-links" aria-label="Навигация"><a href="beta.html#services">Услуги</a><a href="beta.html#work">Работы</a><a href="beta.html#prices">Цены</a></nav>
+ <a class="pill primary" href="beta.html">На главную ↗</a>
+<details class="nav-menu"><summary>Меню</summary><nav aria-label="Навигация"><a href="beta.html#services">Услуги</a><a href="portfolio.html">Работы</a><a href="prices.html">Прайс</a><a href="calculator.html">Калькулятор</a></nav></details></header>
+<main>
+<section class="hero order-hero">
+ <div class="hero-inner">
+  <p class="eyebrow"><span class="dot"></span> GIDORA / BOT / ЗАЯВКА</p>
+  <h1>Заказать бота<span>.</span></h1>
+  <p class="intro">Расскажите, какие задачи должен решать ваш Telegram-бот.</p>
+  <div class="hero-actions"><a class="pill primary" href="#order">Заполнить заявку ↓</a><a class="pill" href="beta.html#services">Все услуги ↗</a></div>
+ </div>
+ <div class="hero-foot"><span>GIDORA / BOT</span><span>ФОРМА ЗАКАЗА</span><span>ЛИСТАЙТЕ ↓</span></div>
+</section>
+<section class="order-workspace" id="order">
+ <aside class="order-aside"><p class="eyebrow">01 / ЗАЯВКА</p><h2>О вашем проекте</h2>
+ <p>Заполните поля, чтобы подготовить сообщение менеджеру в Telegram.</p>
+ <div class="order-note"><span class="eyebrow">СТОИМОСТЬ</span><strong>Настройка от 1 000 ₽</strong><p>Точную цену и сроки согласуем после обсуждения.</p></div>
+ </aside>
+ <div class="order-panel"><form id="order-form" class="order-form"><label>Ваше имя<input name="name" required autocomplete="given-name" placeholder="Как к вам обращаться"></label>
 <label>Услуга<select name="type" required><option value="">Выберите услугу</option><option>Простой бот-визитка</option><option>Бот для заявок</option><option>Бот с несколькими сценариями</option><option>Настройка существующего бота</option></select></label>
 <label>Бюджет<input name="budget" placeholder="Можно указать позже"></label>
 <label>О проекте<textarea name="details" required rows="5" placeholder="Опишите задачи бота, разделы меню и какие заявки он должен принимать."></textarea></label>
 <button class="btn" type="submit">Подготовить сообщение →</button></form>
-<div id="result" class="order-result" hidden><h2>Сообщение готово</h2><p>Откройте Telegram и отправьте сообщение менеджеру.</p><pre id="preview"></pre><a id="telegram-link" class="btn" href="https://t.me/gggidora_manager">Открыть Telegram ↗</a></div></main>
-<footer><div class="wrap nav"><a href="index.html">← Главная GIDORA</a></div></footer>
+<div id="result" class="order-result" hidden><h2>Сообщение готово</h2><p>Откройте Telegram и отправьте сообщение менеджеру.</p><pre id="preview"></pre><a id="telegram-link" class="btn" href="https://t.me/gggidora_manager">Открыть Telegram ↗</a></div></div>
+</section>
+</main>
+<footer><span>GIDORA DIGITAL STUDIO</span><a href="beta.html">← Бета-версия</a><a href="#order">К форме ↑</a></footer>
 <script>
 document.getElementById('order-form').addEventListener('submit',function(event){
  event.preventDefault();

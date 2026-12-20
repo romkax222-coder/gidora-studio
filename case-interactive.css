@@ -1,0 +1,22 @@
+.interactive-case .case-intro,.case-story p,.case-compare>p:not(.eyebrow){color:var(--muted);max-width:65ch}
+.case-showcase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start;margin:35px 0}
+.case-cover{position:relative;max-width:520px;animation:cover-enter .7s ease-out both}
+.cover-open{padding:0;border:1px solid var(--line);border-radius:14px;background:none;display:block;width:100%;overflow:hidden;cursor:zoom-in}
+.cover-open img{display:block;width:100%;height:auto;transition:transform .5s ease}
+.cover-open:hover img{transform:scale(1.025)}
+.case-hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:1px solid #fff9;border-radius:50%;width:30px;height:30px;background:#28213ddd;color:white;cursor:pointer;box-shadow:0 0 0 4px #b596ff44;transition:box-shadow .25s,background .25s}
+.case-hotspot:hover,.case-hotspot[aria-pressed=true]{background:#7750c9;box-shadow:0 0 0 7px #b596ff55}
+.case-story h2,.case-compare h2{font-size:clamp(26px,3vw,44px);margin:18px 0 8px}
+.case-story .detail-heading{margin-top:24px;color:var(--accent)}
+.detail-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.detail-tabs button,.cover-close{font:inherit;color:var(--ink);background:#ffffff0b;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.detail-tabs button[aria-pressed=true]{border-color:var(--accent);background:#b596ff26}
+.case-story .pill{margin-top:18px}
+.case-compare{border-top:1px solid var(--line);padding:30px 0}
+.cover-dialog{max-width:min(90vw,850px);max-height:92vh;padding:12px;background:#151426;border:1px solid var(--line);border-radius:14px}
+.cover-dialog::backdrop{background:#080713cc}
+.cover-dialog img{display:block;max-width:100%;max-height:80vh;border-radius:8px}
+.cover-close{position:absolute;right:18px;top:18px;background:#171426dd;font-size:24px;line-height:1}
+@keyframes cover-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.case-showcase{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.case-cover{animation:none}.cover-open img{transition:none}}

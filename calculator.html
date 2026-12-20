@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор стоимости — GIDORA STUDIO</title>
+<link rel="stylesheet" href="beta.css"><link rel="stylesheet" href="page-motion.css"><link rel="stylesheet" href="calculator.css">
+<script src="beta-ambient.js" defer></script><script src="beta-motion.js" defer></script><script src="page-motion.js" defer></script><script src="calculator.js" defer></script>
+<link rel="stylesheet" href="mobile.css"><script src="mobile-nav.js" defer></script></head><body class="calculator-page">
+<header class="top"><a class="wordmark" href="beta.html"><img src="logo.jpeg" alt="">GIDORA <small>STUDIO</small></a>
+<nav class="desktop-links" aria-label="Навигация"><a href="beta.html#services">Услуги</a><a href="portfolio.html">Работы</a><a href="prices.html">Прайс</a></nav>
+<details class="nav-menu"><summary>Навигация</summary><nav><a href="beta.html#services">Услуги</a><a href="portfolio.html">Работы</a><a href="prices.html">Прайс</a></nav></details>
+<a class="pill primary" href="beta.html">На главную ↗</a></header>
+<main><section class="hero calc-hero"><div class="hero-inner"><p class="eyebrow"><span class="dot"></span> GIDORA / КАЛЬКУЛЯТОР</p>
+<h1>Стоимость <span>проекта.</span></h1><p class="intro">Выберите услугу и параметры, чтобы оценить бюджет и подготовить заявку.</p>
+<div class="hero-actions"><a class="pill primary" href="#calculator">Рассчитать ↓</a></div></div></section>
+<section class="section calc-section" id="calculator"><div class="section-head"><p class="eyebrow">01 / РАСЧЁТ</p><h2>Соберите проект</h2></div>
+<div class="calc-layout"><form id="calc-form" class="calc-panel">
+<fieldset><legend>01 / Направление</legend><div class="calc-tabs" id="calc-tabs">
+<button type="button" data-service="marketplace" aria-pressed="true">Marketplace</button><button type="button" data-service="web" aria-pressed="false">Web</button><button type="button" data-service="bot" aria-pressed="false">Bot</button><button type="button" data-service="design" aria-pressed="false">Design</button>
+</div></fieldset>
+<fieldset><legend>02 / Параметры</legend>
+<label for="calc-type">Вариант услуги</label><select id="calc-type"></select>
+<div id="quantity-field"><label for="calc-quantity">Количество слайдов</label><div class="quantity-control"><button type="button" id="qty-minus" aria-label="Уменьшить количество">−</button><input id="calc-quantity" type="number" min="1" max="10" step="1" value="3"><button type="button" id="qty-plus" aria-label="Увеличить количество">+</button></div><p class="calc-hint">Укажите от 1 до 10 слайдов.</p></div>
+<label class="calc-extra" id="seo-field"><input type="checkbox" id="calc-seo"> Добавить SEO-описание <span>от 500 ₽</span></label>
+</fieldset>
+<fieldset><legend>03 / Детали</legend><label for="calc-name">Ваше имя</label><input id="calc-name" placeholder="Как к вам обращаться" maxlength="100">
+<label for="calc-details">О проекте</label><textarea id="calc-details" rows="3" placeholder="Что нужно сделать?" maxlength="2000"></textarea></fieldset>
+</form>
+<aside class="calc-summary"><p class="eyebrow">ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА</p><output id="calc-total" aria-live="off">1 050 ₽</output><span id="calc-price-status" class="calc-sr-only" role="status" aria-live="polite"></span><p id="calc-breakdown"></p>
+<p class="calc-hint">Точную стоимость согласуем после обсуждения задачи.</p>
+<a class="pill primary" id="calc-telegram" href="https://t.me/gggidora_manager" target="_blank" rel="noopener">Обсудить в Telegram ↗</a>
+<p class="calc-hint">Откроется Telegram с подготовленным текстом заявки.</p></aside></div></section></main>
+<footer><span>GIDORA DIGITAL STUDIO</span><a href="prices.html">Полный прайс</a><a href="beta.html">На главную ↑</a></footer>
+</body></html>
