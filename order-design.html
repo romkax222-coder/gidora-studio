@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Заказать дизайн — GIDORA DESIGN</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.jpeg" alt="">GIDORA STUDIO</a><nav aria-label="Навигация"><a href="design.html">GIDORA DESIGN</a><a href="index.html#prices">Цены</a></nav></div></header>
+<main class="wrap section order-page"><a class="outline" href="design.html">← К услуге</a><p class="eyebrow case-label">GIDORA DESIGN / ЗАЯВКА</p><h1>Заказать дизайн<span>.</span></h1><p class="lead">Заполните форму и отправьте подготовленное сообщение менеджеру в Telegram.</p>
+<form id="order-form" class="order-form"><label>Ваше имя<input name="name" required autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+<label>Услуга<select name="type" required><option value="">Выберите услугу</option><option>Логотип</option><option>Аватарка</option><option>Баннер</option><option>Оформление Telegram-канала</option><option>Презентация</option></select></label>
+<label>Бюджет<input name="budget" placeholder="Можно указать позже"></label>
+<label>О проекте<textarea name="details" required rows="5" placeholder="Расскажите о бренде, формате материалов и примерах оформления."></textarea></label>
+<button class="btn" type="submit">Подготовить сообщение →</button></form>
+<div id="result" class="order-result" hidden><h2>Сообщение готово</h2><p>Откройте Telegram и отправьте сообщение менеджеру.</p><pre id="preview"></pre><a id="telegram-link" class="btn" href="https://t.me/gggidora_manager">Открыть Telegram ↗</a></div></main>
+<footer><div class="wrap nav"><a href="index.html">← Главная GIDORA</a></div></footer>
+<script>
+document.getElementById('order-form').addEventListener('submit',function(event){
+ event.preventDefault();
+ const data=new FormData(this);
+ const message='Здравствуйте! Хочу заказать услугу GIDORA DESIGN.\nИмя — '+data.get('name')+'\nУслуга — '+data.get('type')+'\nБюджет — '+(data.get('budget')||'Обсудим')+'\nО проекте — '+data.get('details');
+ document.getElementById('preview').textContent=message;
+ document.getElementById('telegram-link').href='https://t.me/gggidora_manager?text='+encodeURIComponent(message);
+ const result=document.getElementById('result');result.hidden=false;result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+});
+</script></body></html>

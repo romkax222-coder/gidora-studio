@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Заказать сайт — GIDORA WEB</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.jpeg" alt="">GIDORA STUDIO</a><nav aria-label="Навигация"><a href="web.html">GIDORA WEB</a><a href="index.html#prices">Цены</a></nav></div></header>
+<main class="wrap section order-page"><a class="outline" href="web.html">← К созданию сайтов</a><p class="eyebrow case-label">GIDORA WEB / ЗАЯВКА</p><h1>Заказать <span>сайт.</span></h1><p class="lead">Расскажите о проекте. Подготовим сообщение для менеджера в Telegram.</p>
+<form id="order-form" class="order-form"><label>Ваше имя<input name="name" required autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+<label>Формат сайта<select name="type" required><option value="">Выберите формат</option><option>Сайт-визитка</option><option>Лендинг</option><option>Сайт-портфолио</option><option>Корпоративный сайт</option><option>Пока не определился</option></select></label>
+<label>Бюджет<select name="budget"><option>Обсудим</option><option>До 5 000 ₽</option><option>5 000–10 000 ₽</option><option>10 000–20 000 ₽</option><option>От 20 000 ₽</option></select></label>
+<label>О проекте<textarea name="details" required rows="5" placeholder="Чем вы занимаетесь и что должно быть на сайте?"></textarea></label>
+<button class="btn" type="submit">Подготовить сообщение →</button></form>
+<div id="result" class="order-result" hidden><h2>Сообщение готово</h2><p>Откройте Telegram и отправьте сообщение менеджеру.</p><pre id="preview"></pre><a id="telegram-link" class="btn" href="https://t.me/gggidora_manager">Открыть Telegram ↗</a></div>
+</main><footer><div class="wrap nav"><a href="index.html">← Главная GIDORA</a></div></footer>
+<script>
+document.getElementById('order-form').addEventListener('submit', function(event){
+ event.preventDefault();
+ const data=new FormData(this);
+ const message='Здравствуйте! Хочу заказать сайт в GIDORA.\nИмя — '+data.get('name')+'\nФормат — '+data.get('type')+'\nБюджет — '+data.get('budget')+'\nО проекте — '+data.get('details');
+ document.getElementById('preview').textContent=message;
+ document.getElementById('telegram-link').href='https://t.me/gggidora_manager?text='+encodeURIComponent(message);
+ const result=document.getElementById('result');result.hidden=false;result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+});
+</script></body></html>
