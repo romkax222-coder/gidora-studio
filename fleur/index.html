@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fcf9f5">
+<title>Fleur — цветы с доставкой по России · Демо GIDORA</title>
+<link rel="icon" href="bloom.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="shop.css">
+<script defer src="leaflet.js"></script>
+<link rel="stylesheet" href="admin.css">
+<script src="catalog.js"></script>
+<script defer src="shop.js"></script>
+<link rel="stylesheet" href="sales.css">
+<script defer src="sales.js"></script>
+<script defer src="delivery.js"></script>
+<script defer src="admin.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 28 20"><path d="M1 10h25m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.8"/><path d="m16 16 6 6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 7h16l1 15H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C5 16 1.6 12.4 1.6 8.2 1.6 2.4 8.8.7 12 6c3.2-5.3 10.4-3.6 10.4 2.2C22.4 12.4 19 16 12 21Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M1 7H23M1 16H18"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+</svg>
+<header class="wrap">
+<button class="mobile" data-action="menu" aria-label="Меню"><svg><use href="#i-menu"/></svg></button>
+<a class="logo" href="./index.html"><img alt="" src="bloom.svg">Fleur</a>
+<button class="city" data-action="location"><svg><use href="#i-pin"/></svg><span id="currentCity">Москва</span><svg class="down"><use href="#i-down"/></svg></button>
+<nav>
+<button data-action="catalog">Каталог <svg class="down"><use href="#i-down"/></svg></button>
+<button data-action="mood">По поводу <svg class="down"><use href="#i-down"/></svg></button>
+<button data-action="delivery">Доставка</button>
+<a href="#about">О нас</a>
+</nav>
+<div class="tools">
+<button data-action="search" aria-label="Поиск"><svg><use href="#i-search"/></svg></button>
+<button data-action="saved" aria-label="Избранное"><svg><use href="#i-heart"/></svg><small id="likes" hidden></small></button>
+<button data-action="cart" aria-label="Корзина"><svg><use href="#i-bag"/></svg><small id="amount" hidden></small></button>
+</div>
+</header>
+<main>
+<section class="hero wrap" aria-label="Коллекции">
+<div class="art"><img src="103.jpg" fetchpriority="high" alt="Букет из розовых и кремовых цветов на светлом кружеве"></div>
+<div class="copy" aria-live="polite">
+<h1>Цветы вместо<br><em>тысячи слов</em></h1>
+<p>Авторские букеты с доставкой по России.<br>Соберём вручную и подпишем открытку за вас.</p>
+<button class="primary" data-action="all">Выбрать букет <svg class="arrow"><use href="#i-arrow"/></svg></button>
+</div>
+<div class="pager">
+<button data-action="prev" aria-label="Предыдущий слайд"><svg class="arrow back"><use href="#i-arrow"/></svg></button>
+<span id="slideNo">01</span><span class="track"><i></i></span><span>03</span>
+<button data-action="next" aria-label="Следующий слайд"><svg class="arrow"><use href="#i-arrow"/></svg></button>
+</div>
+<button class="seal" data-action="featured" aria-label="Открыть букет на фото">
+<svg viewBox="0 0 120 120"><defs><path id="round" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/></defs><text><textPath href="#round" textLength="293">СОБРАНО ВРУЧНУЮ ✦ С ЛЮБОВЬЮ ✦ </textPath></text></svg>
+<img src="bloom.svg" alt="">
+</button>
+</section>
+<section id="catalog" class="wrap block">
+<div class="sectionTitle"><h2 id="collection">Бестселлеры</h2>
+<button class="link" id="showAll" data-action="all">Весь каталог <svg class="arrow"><use href="#i-arrow"/></svg></button></div>
+<div id="filters" hidden>
+<label class="searchBox"><svg><use href="#i-search"/></svg><input id="query" type="search" aria-label="Найти букет" placeholder="Название или состав букета"></label>
+<select id="type" aria-label="Вид цветов"><option value="">Все цветы</option></select>
+<select id="occasion" aria-label="Повод"><option value="">Все поводы</option></select>
+<select id="shade" aria-label="Цвет"><option value="">Все оттенки</option></select>
+<select id="budget" aria-label="Стоимость"><option value="">Любая цена</option><option value="3000">До 3 000 ₽</option><option value="4500">До 4 500 ₽</option><option value="6000">До 6 000 ₽</option><option value="-1">От 6 000 ₽</option></select>
+<button class="link" data-action="reset">Сбросить</button>
+</div>
+<div class="grid" id="products"></div>
+</section>
+<section class="moods wrap block">
+<img src="bloom.svg" alt="" width="58"><h2>Что хочется <em>сказать?</em></h2>
+<div id="notes"></div>
+</section>
+<section class="story" id="about">
+<img src="54.jpg" alt="Флорист собирает букет" loading="lazy">
+<div><h2>Мастерская <em>Fleur</em></h2>
+<p>Мы начинаем с пары слов о человеке, которому вы дарите цветы. Любит полевые букеты? Или каждый год ждёт первых пионов? Эти детали подсказывают нам, какие цветы выбрать.</p>
+<p>Букет собирает флорист в городе получателя. К каждому заказу можно добавить открытку со своими словами.</p>
+<button class="link" data-action="delivery">Как работает доставка <svg class="arrow"><use href="#i-arrow"/></svg></button></div>
+</section>
+</main>
+<footer class="wrap"><a class="logo" href="#"><img src="bloom.svg" alt="">Fleur</a><span>Демонстрационный магазин. Заказы и оплата отключены.</span><a href="#admin">Управление магазином</a><a href="../case-fleur.html">Кейс GIDORA ↗</a></footer>
+<dialog id="panel" aria-labelledby="heading"><button class="close" aria-label="Закрыть" data-action="close"><svg><use href="#i-close"/></svg></button><div id="inside"></div></dialog>
+<div role="status" id="toast"></div>
+<div id="workspace" hidden></div>
+</body></html>
