@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://romkax222-coder.github.io/gidora-studio/sitemap.xml
