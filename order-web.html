@@ -23,10 +23,11 @@
 <section class="order-workspace" id="order">
  <aside class="order-aside"><p class="eyebrow">01 / ЗАЯВКА</p><h2>О вашем проекте</h2>
  <p>Заполните поля, чтобы подготовить сообщение менеджеру в Telegram.</p>
- <div class="order-note"><span class="eyebrow">СТОИМОСТЬ</span><strong>Сайты от 4 000 ₽</strong><p>Точную цену и сроки согласуем после обсуждения.</p></div>
- </aside>
+ <div class="order-note"><span class="eyebrow">СТОИМОСТЬ</span><strong>Сайты от 4 000 ₽</strong><p>Для магазина и сайта с предзаказом рассчитаем стоимость отдельно.</p></div>
+ <a id="sample-link" hidden style="margin-top:24px"><img alt="" style="width:100%;border-radius:12px;display:block;margin:22px 0 10px"><span></span></a></aside>
  <div class="order-panel"><form id="order-form" class="order-form"><label>Ваше имя<input name="name" required autocomplete="given-name" placeholder="Как к вам обращаться"></label>
-<label>Формат сайта<select name="type" required><option value="">Выберите формат</option><option>Сайт-визитка</option><option>Лендинг</option><option>Сайт-портфолио</option><option>Корпоративный сайт</option><option>Пока не определился</option></select></label>
+<label>Формат сайта<select name="type" required><option value="">Выберите формат</option><option>Сайт-визитка</option><option>Лендинг</option><option>Сайт-портфолио</option><option>Корпоративный сайт</option><option>Интернет-магазин</option><option>Сайт с предзаказом</option><option>Пока не определился</option></select></label>
+<label>Пример из портфолио<select name="example"><option value="">Без примера</option><option value="tempo">Темп · кофейня с предзаказом</option><option value="fleur">Fleur · магазин с доставкой</option></select></label>
 <label>Бюджет<select name="budget"><option>Обсудим</option><option>До 5 000 ₽</option><option>5 000–10 000 ₽</option><option>10 000–20 000 ₽</option><option>От 20 000 ₽</option></select></label>
 <label>О проекте<textarea name="details" required rows="5" placeholder="Чем вы занимаетесь и что должно быть на сайте?"></textarea></label>
 <button class="btn" type="submit">Подготовить сообщение →</button></form>
@@ -34,12 +35,35 @@
 </div>
 </section>
 </main>
-<footer><span>GIDORA DIGITAL STUDIO</span><a href="index.html">← Бета-версия</a><a href="#order">К форме ↑</a></footer>
+<footer><span>GIDORA DIGITAL STUDIO</span><a href="index.html">← На главную</a><a href="#order">К форме ↑</a></footer>
 <script>
-document.getElementById('order-form').addEventListener('submit', function(event){
+const form=document.getElementById('order-form');
+const examples=new Map([
+ ['tempo',['Темп','coffee','Сайт с предзаказом']],
+ ['fleur',['Fleur','fleur','Интернет-магазин']]
+]);
+const selected=new URLSearchParams(location.search).get('example');
+if(examples.has(selected)){
+ form.elements.example.value=selected;
+ form.elements.type.value=examples.get(selected)[2];
+}
+function previewExample(){
+ const choice=form.elements.example.value, example=examples.get(choice);
+ const link=document.getElementById('sample-link');
+ link.hidden=!example;
+ if(!example)return;
+ link.href='case-'+choice+'.html';
+ link.querySelector('img').src=example[1]+'/preview.jpg';
+ link.querySelector('span').textContent='Посмотреть кейс «'+example[0]+'» →';
+}
+previewExample();
+form.elements.example.addEventListener('change',previewExample);
+form.addEventListener('input',()=>document.getElementById('result').hidden=true);
+form.addEventListener('submit', function(event){
  event.preventDefault();
  const data=new FormData(this);
- const message='Здравствуйте! Хочу заказать сайт в GIDORA.\nИмя — '+data.get('name')+'\nФормат — '+data.get('type')+'\nБюджет — '+data.get('budget')+'\nО проекте — '+data.get('details');
+ const reference=examples.get(data.get('example'));
+ const message='Здравствуйте! Хочу заказать сайт в GIDORA.\nИмя — '+data.get('name')+'\nФормат — '+data.get('type')+(reference?'\nПример из портфолио — '+reference[0]:'')+'\nБюджет — '+data.get('budget')+'\nО проекте — '+data.get('details');
  document.getElementById('preview').textContent=message;
  document.getElementById('telegram-link').href='https://t.me/gggidora_manager?text='+encodeURIComponent(message);
  const result=document.getElementById('result');result.hidden=false;result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});

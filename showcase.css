@@ -1,0 +1,65 @@
+.portfolio-page .hero{min-height:0;padding-block:128px 65px}
+.work-filters:not([hidden]){display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:#101222}
+.work-filters button{font:inherit;font-size:15px;color:var(--muted);background:none;border:1px solid transparent;border-radius:7px;cursor:pointer;padding:10px 18px;transition:background .23s}
+.work-filters button:hover{color:var(--ink);border-color:var(--line)}
+.work-filters button[aria-pressed=true]{background:#e4d9ff;color:#141224}
+.gallery-controls button[hidden]{display:none}
+.demo-picture img{border-radius:9px;height:auto;transition:scale .45s}
+.demo-picture:hover img{scale:1.025}
+.demo-picture{min-height:0;padding:clamp(12px,2vw,32px)}
+.demo-links{display:flex;align-items:center;flex-wrap:wrap;gap:16px 22px;margin-top:26px}
+.demo-links .pill{margin:0}
+.story-link{display:inline-flex;align-items:center;min-height:42px;font-size:15px;color:#d2baff;font-weight:550}
+.story-link:hover{text-decoration:underline;text-underline-offset:5px}
+.demo-pair{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px}
+.demo-pair img{display:block;width:100%;border-radius:12px;transition:translate .32s}
+.demo-pair img:hover{translate:0 -5px}
+.demo-pair h3{font-size:32px;margin:20px 0 8px;letter-spacing:-.04em}
+.demo-pair p{color:var(--muted);max-width:48ch}
+.demo-pair>div{display:flex;flex-direction:column}
+.demo-pair>div>p{flex:1}
+.web-case{--tint:#ffdb64;--glow:#f7a94a33}
+.web-case.floral{--tint:#ffbdd8;--glow:#f678a73b}
+.web-case .hero{min-height:0;text-align:left;padding:clamp(124px,12vw,200px) 5% clamp(65px,8vw,125px)}
+.web-case .hero-inner,.walkthrough{display:grid;align-items:center;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:5%;width:100%;max-width:1320px;margin:auto}
+.web-case .hero h1{color:var(--tint);font-size:clamp(72px,8vw,130px);margin:18px 0}
+.web-case .hero .intro,.walkthrough p:not(.eyebrow){font-size:clamp(16px,1.35vw,21px);line-height:1.52;color:#c9c8d9;margin:16px 0;max-width:44ch}
+.web-case .hero .pill.primary{background:var(--tint);border-color:transparent;color:#181521}
+.web-case .hero .primary:hover{background:white}
+.case-screen{display:block;box-shadow:0 12px 72px var(--glow);border-radius:12px;overflow:hidden;position:relative}
+.case-screen img{display:block;width:100%;height:auto}
+a.case-screen{transition:transform .4s}
+a.case-screen:hover{transform:translateY(-5px)}
+.walkthrough h2{font-size:clamp(36px,3.7vw,60px);max-width:16ch}
+.case-band{padding:clamp(55px,7vw,120px) 5%;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 23% 55%,var(--glow),transparent 60%),#10101f}
+.case-band.alt{background:#151429}
+.case-band.alt .walkthrough{grid-template-columns:minmax(0,6fr) minmax(0,4fr)}
+.phone-pair{display:flex;justify-content:center;align-items:center;gap:6%;padding-block:30px}
+.phone-pair img{display:block;width:min(41%,240px);border-radius:22px;box-shadow:0 12px 36px #0006}
+.phone-pair a:first-child{translate:0 -25px}
+.phone-pair a:last-child{translate:0 25px}
+.phone-pair a{width:min(41%,240px)}
+.phone-pair a img{width:100%}
+.web-case .case-bottom{text-align:center;padding:70px 5%}
+.case-bottom .demo-links{justify-content:center}
+.web-case .eyebrow{color:var(--tint)}
+@media(max-width:900px){
+ .web-case .hero-inner,.walkthrough,.case-band.alt .walkthrough,.demo-pair{grid-template-columns:minmax(0,1fr);gap:36px}
+ .web-case .hero{padding-block:108px 60px}
+ .web-case .hero .intro,.walkthrough p:not(.eyebrow){max-width:60ch}
+ .case-band:not(.alt) .phone-pair{order:2}
+ .web-case .hero h1{font-size:72px}
+ .gallery-controls{flex-wrap:wrap}
+}
+@media(max-width:650px){
+ .portfolio-page .hero{padding:110px 16px 50px}
+ .work-filters:not([hidden]){gap:2px;padding:9px}
+ .work-filters button{font-size:14px;padding:10px 13px;min-height:42px}
+ .demo-links{margin-top:16px;gap:8px 16px}
+ .gallery-copy .demo-links .pill{width:auto;padding:10px 14px;margin:0}
+ .gallery-copy .story-link,.gallery-copy .pill{font-size:13px}
+ .phone-pair img{border-radius:12px}
+ .phone-pair a{width:46%}
+ .gallery-controls{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.demo-picture:hover img{scale:1}.case-screen:hover,.demo-pair img:hover{transform:none;translate:none}}

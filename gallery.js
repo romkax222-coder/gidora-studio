@@ -1,8 +1,10 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.live-gallery').forEach(gallery => {
-    const slides = [...gallery.querySelectorAll('.gallery-slide')];
-    const thumbs = [...gallery.querySelectorAll('.gallery-thumb')];
+    const allSlides = [...gallery.querySelectorAll('.gallery-slide')];
+    const allThumbs = [...gallery.querySelectorAll('.gallery-thumb')];
+    const filters = gallery.querySelector('.work-filters');
+    let slides = allSlides, thumbs = allThumbs;
     const controls = gallery.querySelector('.gallery-controls');
     const play = gallery.querySelector('.gallery-play');
     const count = gallery.querySelector('.gallery-count');
@@ -23,9 +25,22 @@
       if (playing && inView && !hovering && !focused && !document.hidden)
         timer = setInterval(() => show(current + 1), 7000);
     }
+    if (filters) {
+      filters.hidden = false;
+      filters.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+        const kind = button.dataset.kind;
+        slides = allSlides.filter(slide => kind === 'all' || slide.dataset.kind === kind);
+        thumbs = allThumbs.filter((thumb,i) => slides.includes(allSlides[i]));
+        allSlides.forEach(slide => slide.hidden = true);
+        allThumbs.forEach(t => t.hidden = !thumbs.includes(t));
+        filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String(button === b)));
+        show(0,true);
+        schedule();
+      }));
+    }
     controls.hidden = false;
     show(0);
-    thumbs.forEach((thumb,i) => thumb.addEventListener('click', () => {show(i,true);schedule();}));
+    allThumbs.forEach(thumb => thumb.addEventListener('click', () => {show(thumbs.indexOf(thumb),true);schedule();}));
     gallery.querySelector('.gallery-prev').addEventListener('click', () => {show(current-1,true);schedule();});
     gallery.querySelector('.gallery-next').addEventListener('click', () => {show(current+1,true);schedule();});
     play.addEventListener('click', () => {playing=!playing;schedule();});

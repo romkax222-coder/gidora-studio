@@ -1,7 +1,13 @@
 (() => {
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const native=location.protocol!=='file:' && window.CSS && CSS.supports('view-transition-name','root');
-  if (native || reduced.matches) return;
+  if (native) {
+    const rule=document.createElement('style');
+    rule.textContent='@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}';
+    document.head.append(rule);
+    return;
+  }
+  if (reduced.matches) return;
   let leaving=false;
   window.addEventListener('pageshow',()=>{leaving=false;document.documentElement.classList.remove('page-leaving');});
   document.addEventListener('click',event=>{
