@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff9ed"><title>ТЕМП — кофе с собой в Москве · демо GIDORA</title>
+<link rel="icon" href="cup.svg"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="tempo.css"><script src="tempo.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 15H3Zm4 2V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20M14 4l8 8-8 8"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<header class="pad">
+<a class="brand" href="#"><img src="cup.svg" alt="">ТЕМП</a>
+<nav><a href="#menu">Меню</a><button data-do="points">Бонусы</button><a href="#places">Кофейни</a></nav>
+<div class="tools"><button class="place" data-do="place"><svg><use href="#pin"/></svg><span id="where">На Покровке</span> <svg class="chev" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+<button class="dark" data-do="cart" aria-label="Корзина"><svg><use href="#bag"/></svg><span>Корзина</span><b id="qty">0</b></button>
+<button class="burger" data-do="more" aria-label="Навигация"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button></div>
+</header>
+<main>
+<section class="cover pad">
+<img id="poster" src="67.jpg" alt="Капучино в утреннем свете" fetchpriority="high">
+<div id="heroCopy" aria-live="polite"></div>
+<div class="badge"><svg viewBox="0 0 138 138"><defs><path id="orbit" d="M69 69m-51 0a51 51 0 1 1 102 0a51 51 0 1 1-102 0"/></defs>
+<text><textPath href="#orbit" textLength="319">КОФЕ С СОБОЙ ✦ МОСКВА ✦ ТЕМП ✦ </textPath></text></svg><img src="cup.svg" alt=""></div>
+<div class="carousel"><span id="count">01</span><i></i>03<button data-do="prev" aria-label="Предыдущий слайд"><svg><use href="#arrow"/></svg></button><button data-do="next" aria-label="Следующий слайд"><svg><use href="#arrow"/></svg></button></div>
+</section>
+<section id="menu" class="pad">
+<div class="heading"><h2>Меню</h2><div class="tabs" id="filters" role="group" aria-label="Раздел меню"></div></div>
+<div id="products"></div>
+</section>
+<section id="club" class="pad"><span class="percent">5%</span><div><h2>Кофе за баллы</h2><p>Возвращаем 5% с каждого предзаказа. Один балл равен рублю. Баллами можно оплатить до половины следующего заказа.</p><button class="dark" data-do="points">Мои бонусы <svg><use href="#arrow"/></svg></button></div></section>
+<section class="pad" id="places"><img src="12.jpg" loading="lazy" alt="Столики у окна в кофейне"><div><h2>Где забрать?</h2><p>Москва · ежедневно с 08:00 до 21:00</p><div id="shops"></div></div></section>
+</main>
+<footer class="pad"><a class="brand" href="#"><img src="cup.svg" alt="">ТЕМП</a><p>Демопроект. Адреса и цены условные. Заказы не отправляются.</p><a href="../case-tempo.html">Кейс GIDORA ↗</a></footer>
+<dialog id="drawer" aria-labelledby="title"><button class="x" data-do="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button><div id="inner"></div></dialog>
+</body></html>
