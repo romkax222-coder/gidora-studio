@@ -1,0 +1,20 @@
+#privacy-options {
+  font: inherit; cursor: pointer; color: inherit; padding: 0;
+  border: 0; background: none; text-underline-offset: 4px; text-decoration: underline;
+}
+#privacy-panel {
+  position: fixed; z-index: 1050; right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom)); width: min(378px, calc(100% - 24px));
+  box-sizing: border-box; max-height: 85vh; overflow: auto; padding: 18px;
+  background: #17182b; border: 1px solid #474562; border-radius: 16px;
+  color: #f6f4ff; box-shadow: 0 8px 32px #05051159; font: 16px/1.45 system-ui, sans-serif;
+}
+#privacy-panel[hidden] { display: none }
+#privacy-panel p { color: #dbd9eb; margin: 6px 0 14px; font: 14px/1.45 system-ui,sans-serif }
+#privacy-panel a { color: #d4baff; text-decoration: underline; text-underline-offset: 2px }
+#privacy-panel div { display: flex; gap: 10px }
+#privacy-panel button {
+  flex: 1; font: 600 14px system-ui,sans-serif; padding: 8px 4px; min-height: 44px;
+  color: #f6f4ff; background: #282940; border: 1px solid #575671; border-radius: 9px; cursor: pointer;
+}
+#privacy-panel button:hover, #privacy-panel button:focus-visible { color: #161429; background: #ddcaff }
